@@ -8,8 +8,18 @@ async function bootstrap(): Promise<void> {
   const config = getEnvConfig();
   const app = await NestFactory.create(AppModule);
 
+  const allowedOrigins = [
+    "http://localhost:6500",
+    "http://localhost:3000",
+    "https://reviewlink.ponslink.online",
+  ];
+  
+  if (process.env.FRONTEND_ORIGIN) {
+    allowedOrigins.push(process.env.FRONTEND_ORIGIN);
+  }
+
   app.enableCors({
-    origin: config.frontendOrigin,
+    origin: allowedOrigins,
     credentials: true,
   });
 
