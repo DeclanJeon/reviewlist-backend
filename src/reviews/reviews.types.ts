@@ -6,6 +6,7 @@ export type ReviewRow = {
   author_name: string;
   rating: number;
   content_html: string;
+  category: string | null;
   created_at: string;
 };
 

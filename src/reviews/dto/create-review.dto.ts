@@ -35,4 +35,9 @@ export class CreateReviewDto {
   @IsNotEmpty()
   @MaxLength(50000)
   contentHtml!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  category?: string;
 }

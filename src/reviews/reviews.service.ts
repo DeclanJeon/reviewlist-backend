@@ -30,7 +30,7 @@ export class ReviewsService {
   async listReviews(): Promise<ReviewRow[]> {
     const { data, error } = await this.supabase
       .from("reviews")
-      .select("id,slug,title,summary,author_name,rating,content_html,created_at")
+      .select("id,slug,title,summary,author_name,rating,content_html,category,created_at")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -46,7 +46,7 @@ export class ReviewsService {
   }> {
     const { data: review, error: reviewError } = await this.supabase
       .from("reviews")
-      .select("id,slug,title,summary,author_name,rating,content_html,created_at")
+      .select("id,slug,title,summary,author_name,rating,content_html,category,created_at")
       .eq("slug", slug)
       .single();
 
@@ -106,6 +106,7 @@ export class ReviewsService {
       author_name: dto.authorName,
       rating: dto.rating,
       content_html: safeHtml,
+      category: dto.category ?? null,
     });
 
     if (error) {
