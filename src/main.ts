@@ -8,6 +8,8 @@ async function bootstrap(): Promise<void> {
   const config = getEnvConfig();
   const app = await NestFactory.create(AppModule);
 
+  app.setGlobalPrefix('api');
+
   const allowedOrigins = [
     "http://localhost:6500",
     "http://localhost:3000",
